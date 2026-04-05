@@ -3,7 +3,7 @@
 ## Episode 1 — The First Try
 
 - **You don't need a perfect plan upfront** — a rough verbal prompt is enough to start; the AI will ask clarifying questions and fill in the gaps.
-  > *e.g. "We have an existing team dashboard that needs a design refresh. Here are the mockups. Analyse them, ask me questions, and prepare a migration plan."*
+  > *e.g. "We have an existing team dashboard that needs a design refresh. Here are the mockups. Analyze them, ask me questions, and prepare a migration plan."*
 
 - **AI is a planning partner** — it will surface blind spots you wouldn't have thought of on your own.
   > *e.g. The AI asked: "Can the manager select multiple series at once in the assignment wizard?" — a detail the developer hadn't considered yet.*
@@ -21,7 +21,7 @@
 
 ## Episode 2 — Tests Are Your Safety Net
 
-- **New UI flows must be tested** — dialogs, invitations, and multi-step flows are easy to break and need browser-specific tests to catch regressions.
+- **New UI flows must be tested** — dialogs, invitations, and multistep flows are easy to break and need browser-specific tests to catch regressions.
   > *e.g. The invite flow and assignment wizard both had no tests after the first build, which is exactly why the cliffhanger bug from Episode 1 went undetected.*
 
 - **Use the PEST `@` shorthand** — `@selector` expands to a full `data-test` attribute, cleaner and less error-prone than writing it out manually.
@@ -71,9 +71,34 @@
   ```
 
 - **The zoom-in technique** — when the overall design is close but details are off, zoom into one component at a time, screenshot it, and ask AI to extract and apply its exact styles.
-  > *e.g. "Analyse this screenshot of the member card. Identify borders, font size, color, background, margin, and padding — then apply them to the current implementation."*
+  > *e.g. "Analyze this screenshot of the member card. Identify borders, font size, color, background, margin, and padding — then apply them to the current implementation."*
 
 - **Design with AI is a 3-step process** — don't expect a one-shot result; it's always a loop.
   > 1. Start the conversion from the full design screenshot.
   > 2. Introduce Chrome so AI can validate its own work visually.
   > 3. Zoom in section by section and iterate until each component matches.
+
+---
+
+## Episode 4 — The Figma Link Approach
+
+- **Image-based design has a ceiling** — AI can only estimate values from a screenshot. It can guess spacing and font sizes, but it doesn't *know* them.
+  > *e.g. A gap that looks like 12px in an image might actually be 18px — AI will get it wrong every time without the real data.*
+
+- **Figma MCP server unlocks exact design data** — image-based AI can only guess values; Figma gives Claude the real font sizes, weights, colors, spacing, and CSS variables. Requires a paid Figma plan.
+  ```bash
+  # Add the Figma MCP server to Claude Code
+  claude mcp add figma
+
+  # Install the implement-design skill
+  npx skills add implement-design
+  ```
+
+- **Copy a link to the specific Figma node** — instead of describing what to fix, right-click a component in Figma → "Copy link to selection" and pass that URL directly to Claude. It becomes the source of truth.
+  > *e.g. "Update the new assignment dialogue to closely match this Figma link. Consider the Figma link to be the source of truth."*
+
+- **A skill and an MCP server are not the same thing** — the MCP server gives Claude access to the Figma data; the skill provides guidelines for how to use that data correctly. You need both.
+  > *e.g. Without the MCP server, Claude can't fetch Figma data at all. Without the skill, it has the data but no guidelines on how to translate it into your codebase correctly.*
+
+- **Even with Figma access, iteration is still required** — the Figma approach is significantly more accurate than image-based, but AI will still make mistakes. Always load the result in the browser and compare against the original design.
+  > *e.g. After updating the assignment dialogue from the Figma link, the series title and line height were fixed — but alignment issues remained and needed another pass.*
