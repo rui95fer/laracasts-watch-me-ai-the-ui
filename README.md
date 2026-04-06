@@ -102,3 +102,25 @@
 
 - **Even with Figma access, iteration is still required** — the Figma approach is significantly more accurate than image-based, but AI will still make mistakes. Always load the result in the browser and compare against the original design.
   > *e.g. After updating the assignment dialogue from the Figma link, the series title and line height were fixed — but alignment issues remained and needed another pass.*
+
+---
+
+## Episode 5 — How to Organize Upgrades
+
+- **You don't need to fully understand a new release to adopt it** — paste the documentation into Claude, ask it to review and make a plan, and it will identify the most relevant features for your codebase.
+  > *e.g. "Inertia v3 beta was just released. Review this documentation and make a plan for how we can best leverage its new features in the team dashboard."*
+
+- **Let AI teach you during the upgrade** — as it builds the plan, it explains what each new feature does and why it applies. Don't skip over that — it's free learning.
+  > *e.g. Claude explained `once` props, the `reloading` slot, and optimistic updates in context — making the concepts easier to grasp than reading the docs alone.*
+
+- **Use `once` props for data that doesn't change between page loads** — avoid re-fetching static data on every partial reload.
+  ```php
+  // ✅ Data fetched once and reused across subsequent visits
+  Inertia::once('recentlyReleased', fn () => $this->getRecentlyReleased());
+  ```
+
+- **Optimistic updates make the UI feel instant** — update the UI immediately, then sync with the server in the background. Roll back automatically if the request fails.
+  > *e.g. Removing a team member updates the list right away without waiting for the server to confirm — if it fails, the member reappears automatically.*
+
+- **Let AI flag what's not worth doing yet** — a good plan includes what to skip, not just what to implement.
+  > *e.g. Claude recommended skipping nested deferred props ("adds refactoring churn for minimal benefit") and flagged instant visits as a future consideration due to added complexity.*
